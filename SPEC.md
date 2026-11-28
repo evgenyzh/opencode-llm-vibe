@@ -547,9 +547,9 @@ Tool call остаётся в истории сессии, потому что �
 
 ## 10. Совместимость и ограничения
 
-- OpenCode V2; проверять на установленной версии (на момент написания — 2.2.5). V1 API не использовать.
+- OpenCode V2; проверять на установленной версии (на момент написания — 2.4.2). V1 API не использовать.
 - `@opencode/plugin` — версия, совместимая с установленным OpenCode.
-- Peer dependencies: `@opentui/core` и `@opentui/solid` >= 0.6.6, `solid-js` >= 1.9.0.
+- Peer dependencies: `@opentui/core` и `@opentui/solid` >= 0.9.4, `solid-js` >= 1.9.12.
 - Node.js >= 22, npm + `package-lock.json`.
 - TypeScript strict, `module`/`moduleResolution` NodeNext, `jsx: react-jsx`, `jsxImportSource: @opentui/solid`, `noUncheckedIndexedAccess`.
 - Сборка: `tsup`, ESM, `dist/`.

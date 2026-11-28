@@ -34,13 +34,13 @@ OpenCode V2 plugin: модель объявляет текущее настро�
 
 ## Текущее состояние
 
-Реализовано и проверено в OpenCode 2.2.5:
+Реализовано и проверено в OpenCode 2.4.2:
 
 - server-part: prompt hook, прямой tool `vibe` (`codemode: false`), RPC-событие;
 - TUI-part: sidebar-прямоугольник, меню `/vibe`, измерение ширины через `onSizeChange`, анимация и morph;
 - live-темп из `session.*` событий, сглаживание `motion.ts`, сохранение phase/tempo в памяти;
 - радиус blob'а из `session.step.ended` + лимита модели, сглаживание `context-usage.ts`, 15 FPS;
-- тесты (146), сборка, `npm pack --dry-run`;
+- тесты (169), сборка, `npm pack --dry-run`;
 - ручная проверка в TUI: set, clear, toggle, restart → слот сливается с фоном темы;
 - замер фиксированного overhead: **+135 input token** до перехода на обязательный промпт; текущий текст требует перезамера.
 
@@ -69,7 +69,7 @@ OpenCode V2 plugin: модель объявляет текущее настро�
 - TUI entry: `export default Plugin.define({ id, setup(context) { ... } })` из `@opencode/plugin/tui`.
 - Server entry: `Plugin.define` из `@opencode/plugin`; RPC — из `@opencode/plugin/rpc`.
 - Package exports: `.`, `./tui`, `./rpc`; сборка в `dist`, `type: module`.
-- Версии: `@opencode/plugin` 2.2.5, peers `@opentui/core`/`@opentui/solid` >= 0.8.0, `solid-js` >= 1.9.0.
+- Версии: `@opencode/plugin` 2.4.2, peers `@opentui/core`/`@opentui/solid` >= 0.9.4, `solid-js` >= 1.9.12. Сборка проверена с OpenTUI 0.9.9. `@opencode/plugin` должен быть только в devDependencies: в dependencies его быть не должно, иначе TUI может загрузить вторую копию с другим Solid-контекстом.
 - `sidebar.content` даёт только `sessionID`; ширину меряем у собственного `<box>` через `onSizeChange`/`getLayout().width`. `session.panel` больше не используется.
 - Half-block: `▀`, `fg` = верхний пиксель, `bg` = нижний, 24-bit. `W×H` пикселей → `W` колонок × `H/2` строк.
 - **Важно:** Solid-обёртка `<text content={...}>` приводит `StyledText` к строке (`[object Object]`). Собирать `StyledText` через `t`/`fg`/`bg`/`new StyledText(chunks)` и присваивать через `ref`: `text.content = square.text`.
